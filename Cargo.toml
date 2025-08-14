@@ -1,0 +1,30 @@
+[package]
+name = "universal_api_testing_framework"
+version = "0.1.0"
+edition = "2021"
+description = "Comprehensive testing platform that automatically generates test cases, performs load testing, and validates API contracts across different protocols."
+
+[dependencies]
+actix-web = "4.4"
+tokio = { version = "1.0", features = ["full"] }
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "postgres", "chrono", "uuid"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+anyhow = "1.0"
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+config = "0.13"
+jsonwebtoken = "8.3"
+bcrypt = "0.14"
+dotenv = "0.15"
+env_logger = "0.10"
+
+[dev-dependencies]
+actix-rt = "2.9"
+
+[[bin]]
+name = "server"
+path = "src/main.rs"
